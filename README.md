@@ -1,7 +1,7 @@
 # Pulsly
 
 <p align="center">
-  <img src="desktop/assets/logo.svg" width="96" alt="Pulsly" />
+  <img src="windows/assets/logo.svg" width="96" alt="Pulsly" />
 </p>
 
 **Pulsly** est un launcher Roblox non officiel, orienté performance, pour **Windows** (application de bureau) et **Android** (application compagnon). Projet 100 % indépendant : **aucun code issu de Bloxstrap/Corestrap**.
@@ -28,12 +28,21 @@ Application compagnon **conforme aux CGU de Roblox** (aucune modification de l'A
 
 > Modifier le client Roblox Android exigerait de repackager son APK, ce qui enfreint les CGU de Roblox et expose à un bannissement. Pulsly Mobile reste donc volontairement un optimiseur externe.
 
-## Installation
+## Téléchargements
+
+Les builds officiels sont publiés dans l'onglet **[Releases](https://github.com/Pulsly-Development/launcher/releases)** du dépôt :
+
+- **`Pulsly-Setup-x.x.x.exe`** — installeur Windows (ou version portable dans le même release).
+- **`Pulsly-Android-x.x.x.apk`** — application Android.
+
+Chaque push d'un tag `v*` (ex. `v1.0.0`) déclenche la compilation et publie automatiquement les deux fichiers dans une nouvelle release.
+
+## Compilation manuelle
 
 ### Windows
-1. Va dans l'onglet **Actions** du dépôt GitHub et télécharge l'artefact `Pulsly-Windows` (généré à chaque push sur `main`), ou compile toi-même :
+1. Compile depuis les sources :
    ```bash
-   cd desktop
+   cd windows
    npm install
    npm run dist   # installeur NSIS + version portable dans dist/
    ```
@@ -42,15 +51,14 @@ Application compagnon **conforme aux CGU de Roblox** (aucune modification de l'A
 > Les modifications sont écrites dans `Versions\<version>\ClientSettings\ClientAppSettings.json` (fichier de configuration local lu par le client Roblox). Le bouton « Retirer les flags » restaure le client d'origine.
 
 ### Android
-Télécharge l'artefact `Pulsly-Android` (APK debug) depuis l'onglet **Actions**, ou compile :
 ```bash
-gradle -p mobile :app:assembleDebug
+gradle -p android :app:assembleDebug
 ```
 
 ## Développement
 
 ```bash
-cd desktop
+cd windows
 npm install
 npm start        # lance l'app en mode dev
 npm test         # tests unitaires (vitest)
@@ -59,9 +67,9 @@ npm run lint     # vérification syntaxe
 
 Structure :
 ```
-desktop/    Application Electron (main, preload, renderer, lib fastflags/roblox/store, tests)
-mobile/     Application Android Kotlin (optimiseur compagnon)
-.github/    Workflows CI (exe Windows + APK Android)
+windows/    Application Windows Electron (main, preload, renderer, lib fastflags/roblox/store, tests)
+android/    Application Android Kotlin (optimiseur compagnon)
+.github/    Workflows CI (build + publication des releases)
 ```
 
 ## Avertissement

@@ -1,9 +1,13 @@
-name: Mobile (Android)
+name: Android
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -19,10 +23,23 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
-        run: gradle -p mobile :app:assembleDebug
+        run: gradle -p android :app:assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Rename APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Pulsly-Android-${{ github.ref_name }}.apk
+
+      - name: Upload build artifact
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
         with:
-          name: Pulsly-Android
-          path: mobile/app/build/outputs/apk/debug/*.apk
+          name: Pulsly-Android-${{ github.ref_name }}
+          path: Pulsly-Android-*.apk
           if-no-files-found: error
+
+      - name: Publish to GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Pulsly-Android-*.apk
+          generate_release_notes: true
