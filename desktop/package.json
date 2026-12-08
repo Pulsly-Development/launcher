@@ -1,0 +1,46 @@
+{
+  "name": "pulsly",
+  "productName": "Pulsly",
+  "version": "1.0.0",
+  "description": "Launcher Roblox non officiel orienté performance pour Windows — 100% custom, indépendant de Bloxstrap.",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "Pulsly",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "vitest run",
+    "lint": "node --check main.js && node --check preload.js && node --check lib/fastflags.js && node --check lib/roblox.js && node --check lib/store.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.pulsly.launcher",
+    "productName": "Pulsly",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Pulsly-Setup-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Desktop
+node_modules/
+desktop/node_modules/
+dist/
+desktop/dist/
+out/
+*.log
+
+# Mobile / Gradle
+.gradle/
+build/
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+*.apk
+*.aab
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

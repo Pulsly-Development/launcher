@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Pulsly</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="titlebar">
+    <div class="tb-brand">
+      <img src="../assets/logo.svg" alt="" class="tb-logo" />
+      <span>PULSLY</span>
+    </div>
+    <div class="tb-actions">
+      <button id="tb-min" class="tb-btn" title="Réduire">&#x2500;</button>
+      <button id="tb-max" class="tb-btn" title="Agrandir">&#x25A1;</button>
+      <button id="tb-close" class="tb-btn tb-close" title="Fermer">&#x2715;</button>
+    </div>
+  </div>
+
+  <div id="layout">
+    <nav id="sidebar">
+      <button class="nav-item active" data-view="home"><span class="nav-ico">&#9889;</span>Accueil</button>
+      <button class="nav-item" data-view="perf"><span class="nav-ico">&#9881;</span>Performance</button>
+      <button class="nav-item" data-view="flags"><span class="nav-ico">&#123;</span>Fast Flags</button>
+      <button class="nav-item" data-view="clean"><span class="nav-ico">&#128465;</span>Nettoyage</button>
+      <button class="nav-item" data-view="about"><span class="nav-ico">&#8505;</span>À propos</button>
+      <div class="sidebar-footer">v<span id="app-version">–</span></div>
+    </nav>
+
+    <main id="content">
+      <!-- ACCUEIL -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <h1>Prêt à <span class="grad">pulser</span>&nbsp;?</h1>
+          <p class="muted">Applique ton profil de performance puis lance Roblox en un clic.</p>
+          <div class="hero-actions">
+            <button id="btn-launch" class="btn btn-primary">&#9654; Lancer Roblox</button>
+            <button id="btn-apply-launch" class="btn btn-ghost">Appliquer &amp; lancer</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>État de Roblox</h3>
+            <div id="status-roblox" class="status-line">Détection en cours…</div>
+            <div id="status-flags" class="status-line muted">–</div>
+          </div>
+          <div class="card">
+            <h3>Profil actif</h3>
+            <select id="quick-preset" class="select"></select>
+            <button id="btn-quick-apply" class="btn btn-secondary" style="margin-top:12px;width:100%">Appliquer le profil</button>
+            <div id="apply-result" class="status-line muted"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERFORMANCE -->
+      <section class="view" id="view-perf">
+        <h2 class="view-title">Performance</h2>
+        <div class="card">
+          <h3>Profil</h3>
+          <select id="preset" class="select"></select>
+          <p id="preset-hint" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h3>FPS débloqué</h3>
+          <label class="switch-row">
+            <span>Supprimer la limite de FPS</span>
+            <input type="checkbox" id="fps-unlock" class="switch" />
+          </label>
+          <div id="fps-cap-row">
+            <label class="field-label" for="fps-cap">Limite cible (<span id="fps-cap-value">240</span> FPS)</label>
+            <input type="range" id="fps-cap" min="60" max="999" step="10" value="240" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Rendu</h3>
+            <label class="field-label" for="lighting">Éclairage</label>
+            <select id="lighting" class="select">
+              <option value="auto">Automatique (par jeu)</option>
+              <option value="voxel">Voxel (le plus rapide)</option>
+              <option value="shadowmap">ShadowMap</option>
+              <option value="future">Future (le plus gourmand)</option>
+            </select>
+            <label class="field-label" for="gpu-api">API graphique</label>
+            <select id="gpu-api" class="select">
+              <option value="auto">Automatique</option>
+              <option value="d3d11">Direct3D 11 (recommandé)</option>
+              <option value="vulkan">Vulkan</option>
+              <option value="opengl">OpenGL</option>
+            </select>
+            <label class="field-label" for="texture-quality">Qualité des textures</label>
+            <select id="texture-quality" class="select">
+              <option value="0">0 — Ultra rapide</option>
+              <option value="1">1 — Rapide</option>
+              <option value="2">2 — Normale</option>
+              <option value="3">3 — Maximale</option>
+            </select>
+          </div>
+          <div class="card">
+            <h3>Confidentialité</h3>
+            <label class="switch-row">
+              <span>Désactiver la télémétrie</span>
+              <input type="checkbox" id="telemetry" class="switch" />
+            </label>
+            <p class="muted small">Bloque l'envoi des statistiques de performance et d'utilisation par le client Roblox.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-actions">
+            <button id="btn-apply" class="btn btn-primary">Appliquer au client Roblox</button>
+            <button id="btn-reset-flags" class="btn btn-ghost">Retirer les flags</button>
+          </div>
+          <div id="apply-status" class="status-line muted"></div>
+        </div>
+      </section>
+
+      <!-- FAST FLAGS -->
+      <section class="view" id="view-flags">
+        <h2 class="view-title">Fast Flags</h2>
+        <div class="card">
+          <h3>Flags personnalisés</h3>
+          <p class="muted small">Format JSON. Ces flags sont fusionnés en dernier, par-dessus le profil choisi.</p>
+          <textarea id="custom-flags" class="textarea" rows="10" spellcheck="false"
+            placeholder='{ "FFlagDebugGraphicsPreferVulkan": "True" }'></textarea>
+          <div class="card-actions">
+            <button id="btn-validate-flags" class="btn btn-secondary">Valider le JSON</button>
+            <button id="btn-save-flags" class="btn btn-primary">Enregistrer</button>
+          </div>
+          <div id="flags-status" class="status-line muted"></div>
+        </div>
+        <div class="card">
+          <h3>Aperçu du fichier appliqué</h3>
+          <p class="muted small">ClientSettings\ClientAppSettings.json</p>
+          <pre id="flags-preview" class="pre"></pre>
+          <button id="btn-refresh-preview" class="btn btn-ghost">Rafraîchir</button>
+        </div>
+      </section>
+
+      <!-- NETTOYAGE -->
+      <section class="view" id="view-clean">
+        <h2 class="view-title">Nettoyage</h2>
+        <div class="card">
+          <h3>Cache Roblox</h3>
+          <div id="cache-size" class="status-line">Calcul en cours…</div>
+          <p class="muted small">Supprime le cache HTTP et local de Roblox. Utile si le client rame ou affiche des assets cassés.</p>
+          <div class="card-actions">
+            <button id="btn-clear-cache" class="btn btn-primary">Nettoyer le cache</button>
+            <button id="btn-open-roblox" class="btn btn-ghost">Ouvrir le dossier Roblox</button>
+          </div>
+          <div id="cache-status" class="status-line muted"></div>
+        </div>
+      </section>
+
+      <!-- À PROPOS -->
+      <section class="view" id="view-about">
+        <h2 class="view-title">À propos</h2>
+        <div class="card about-card">
+          <img src="../assets/logo.svg" alt="Pulsly" class="about-logo" />
+          <h3>Pulsly</h3>
+          <p class="muted">Launcher Roblox non officiel, orienté performance.<br/>Projet indépendant — aucun code issu de Bloxstrap.</p>
+          <p class="muted small">Pulsly modifie uniquement des fichiers de configuration locaux du client Roblox (Fast Flags) et son cache.
+          Ce n'est ni un cheat, ni un exploit : respecte les CGU de Roblox et utilise-le à tes propres risques.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

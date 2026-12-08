@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pulsly</string>
+    <string name="tagline">Compagnon performance pour Roblox — conforme aux CGU, sans modification du client.</string>
+
+    <string name="section_boost">Booster la mémoire</string>
+    <string name="memory_status">RAM utilisée : %1$d Mo / %2$d Mo</string>
+    <string name="btn_boost">Libérer la RAM</string>
+    <string name="boost_result">%1$d applications en arrière-plan fermées ✓</string>
+
+    <string name="section_roblox">Roblox</string>
+    <string name="btn_launch_roblox">Lancer Roblox</string>
+    <string name="btn_open_roblox">Ouvrir les infos appli Roblox (vider le cache)</string>
+    <string name="roblox_cache_hint">Android n’autorise pas une appli à vider le cache d’une autre : passe par les infos appli, puis Stockage → Vider le cache.</string>
+    <string name="roblox_not_found">Roblox introuvable sur cet appareil.</string>
+
+    <string name="section_guide">Guide performance</string>
+    <string name="guide_tips">• Dans Roblox : Réglages → Graphismes au minimum, ombres désactivées.\n• Qualité de rendu manuelle plutôt qu’automatique.\n• Ferme les autres applis avant de jouer (bouton Libérer la RAM).\n• Mode plein écran et FPS non bridé si ton écran le permet.\n• Évite de jouer en économie d’énergie : elle bride le GPU.</string>
+</resources>
